@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodas de Oro - Iván Francisco y María Teresa</title>
+    
+    <!-- Open Graph / Facebook / WhatsApp Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://juandiegoaguirre.github.io/Invitacion-Bodas-de-Oro/">
+    <meta property="og:title" content="Bodas de Oro - Iván Francisco y María Teresa">
+    <meta property="og:description" content="Con la misma ilusión con la que empezamos este camino, hoy queremos celebrar medio siglo de amor, unión y vida compartida. 25 de octubre, 2025.">
+    <meta property="og:image" content="https://juandiegoaguirre.github.io/Invitacion-Bodas-de-Oro/flower-left.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Invitación Bodas de Oro - 50 Años de Amor">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://juandiegoaguirre.github.io/Invitacion-Bodas-de-Oro/">
+    <meta name="twitter:title" content="Bodas de Oro - Iván Francisco y María Teresa">
+    <meta name="twitter:description" content="Con la misma ilusión con la que empezamos este camino, hoy queremos celebrar medio siglo de amor, unión y vida compartida.">
+    <meta name="twitter:image" content="https://juandiegoaguirre.github.io/Invitacion-Bodas-de-Oro/flower-left.png">
+    
+    <!-- Additional meta tags -->
+    <meta name="description" content="Invitación para las Bodas de Oro de Iván Francisco y María Teresa. Celebrando 50 años de amor el 25 de octubre, 2025.">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Grey Qo font for ampersand -->
+    <link href="https://fonts.googleapis.com/css2?family=Grey+Qo&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Imperial+Script&family=Kumbh+Sans:wght@100..900&family=Rouge+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player">
+        <button id="musicToggle" class="music-btn">
+            <span class="music-icon playing">🎵</span>
+            <span class="music-icon paused">🔇</span>
+        </button>
+        <audio id="backgroundMusic" loop preload="auto" autoplay>
+            <source src="UN MUNDO DIFERENTE.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    
+    <!-- Transparent Music Activation Overlay -->
+    <div id="musicActivation" class="music-activation-overlay">
+        <div class="music-activation-content">
+            <div class="music-activation-icon">🎵</div>
+            <p class="music-activation-text">Toca para la música</p>
+            <div class="music-activation-hint">Tap anywhere</div>
+        </div>
+    </div>
+
+    <div class="inv-container">
+        <!-- Hortencia Flower Decorations in Top Corners -->
+        <div class="corner-flowers">
+            <img src="hortencia.png" alt="Hortencia Flower" class="corner-flower corner-flower-left">
+            <img src="hortencia.png" alt="Hortencia Flower" class="corner-flower corner-flower-right">
+        </div>
+        
+        <!-- Flower PNG Decorations - Ready for your PNG files -->
+        <div class="flower-png-decorations">
+            <!-- PNG flowers will be added here once files are provided -->
+        </div>
+        
+        <!-- Portada -->
+        <section class="portada">
+            <!-- Contenido portada -->
+            <div class="portada-container d-flex justify-content-center align-items-center">
+                    
+                    <!-- Border decorations removed for cleaner design -->
+
+                    <div class="content-portada text-center">
+
+                        <div class="box-nombres-fecha-portada">
+                            <div style="height: 11rem;"></div>
+                            <div class="nombres">
+                                <div class="couple-names">
+                                    <h2 class="name groom">Iván Francisco</h2>
+                                    <div class="heart-wrapper">
+                                        <img src="white-heart.png" alt="Heart" class="couple-heart">
+                                    </div>
+                                    <h2 class="name bride">María Teresa</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box-frase-portada">
+                            <div class="adorno-frase-portada">
+                            <p>
+                                Con la misma ilusión con la que empezamos este camino, <br> hoy queremos celebrar medio siglo de amor, unión y vida compartida.
+                            </p>
+                            
+                            <div class="anniversary-subtitle"> 50 Años de Amor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuenta Regresiva -->
+        <section class="cuenta-regresiva">
+            <div class="adornos-divisor d-flex justify-content-between"></div>
+            
+            <!-- Flower Ring Overlay -->
+            <div class="flower-ring-overlay">
+                <img src="flower-ring.png" alt="Flower Ring" class="flower-ring">
+            </div>
+            
+            <div class="container">
+                <div class="row d-flex justify-content-center align-items-center">
+                    <div class="box-cta-regresiva text-center">
+                        <span class="falta">Faltan</span>
+                        
+                        <div id="reloj" class="reloj">
+                            <div id="dias" class="reloj-col">
+                                <span class="number">0</span>
+                                <span class="time">días</span>
+                                <div class="circles-line circles-line-y"></div>
+                            </div>
+                            
+                            <div id="horas" class="reloj-col">
+                                <span class="number">0</span>
+                                <span class="time">hs</span>
+                                <div class="circles-line circles-line-y"></div>
+                            </div>
+                            
+                            <div id="minutos" class="reloj-col">
+                                <span class="number">0</span>
+                                <span class="time">min</span>
+                                <div class="circles-line circles-line-y"></div>
+                            </div>
+                            
+                            <div id="segundos" class="reloj-col no-border">
+                                <span class="number">0</span>
+                                <span class="time">seg</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="corazon-falta"><img src="white-heart.png" alt="Heart">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="adornos-divisor d-flex justify-content-between"></div>
+        </section>
+
+        <!-- Celebración -->
+        <section class="ceremonia-fiesta">
+            <div class="sombra-horizontal sombra-top"></div>
+            
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 col-ceremonia d-flex justify-content-center text-center">
+                        <div class="box-bordes-adorno d-flex justify-content-center">
+                            <div class="box-color-col">
+                                
+                                <h3>Invitamos a Ustedes <br>a Celebrar <br> Nuestras Bodas de Oro</h3>
+                                
+                                <div class="adorno-titulo">❦</div>
+                                
+                                <div class="info-col">
+                                    <div class="info-box">
+                                        <h6>Fecha</h6>
+                                        <p>Sábado 25 de octubre 2025<br>17H00</p>
+                                        <div class="calendar-dropdown">
+                                            <button class="btn-añadir-a-calendario" onclick="toggleCalendarMenu()">
+                                                Añadir a Calendario
+                                            </button>
+                                            <div class="calendar-menu" id="calendarMenu">
+                                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20251025T220000Z%2F20251026T030000Z&details=&location=Grand%20Hotel%20Santo%20Domingo%2C%20Salon%20Chiguilpe&text=Bodas%20de%20Oro%20Ivan%20%26%20Maria%20Teresa" target="_blank" class="calendar-option">
+                                                    <span class="calendar-icon">📅</span>
+                                                    <span>Google Calendar</span>
+                                                </a>
+                                                <a href="https://outlook.live.com/calendar/0/action/compose?allday=false&body=&enddt=2025-10-25T22%3A00%3A00&location=Grand%20Hotel%20Santo%20Domingo%2C%20Salon%20Chiguilpe&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=2025-10-25T17%3A00%3A00&subject=Bodas%20de%20Oro%20Ivan%20%26%20Maria%20Teresa" target="_blank" class="calendar-option">
+                                                    <span class="calendar-icon">📅</span>
+                                                    <span>Outlook</span>
+                                                </a>
+                                                <a href="https://calendar.yahoo.com/?desc=&dur=false&et=20251026T030000Z&in_loc=Grand+Hotel+Santo+Domingo%2C+Salon+Chiguilpe&st=20251025T220000Z&title=Bodas%2520de%2520Oro%2520Ivan%2520%2526%2520Maria%2520Teresa&v=60" target="_blank" class="calendar-option">
+                                                    <span class="calendar-icon">📅</span>
+                                                    <span>Yahoo Calendar</span>
+                                                </a>
+                                                <a href="https://calendar.aol.com/?desc=&dur=false&et=20251026T030000Z&in_loc=Grand+Hotel+Santo+Domingo%2C+Salon+Chiguilpe&st=20251025T220000Z&title=Bodas%2520de%2520Oro%2520Ivan%2520%2526%2520Maria%2520Teresa&v=60" target="_blank" class="calendar-option">
+                                                    <span class="calendar-icon">📅</span>
+                                                    <span>AOL Calendar</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-box">
+                                        <h6>Lugar</h6>
+                                        <p>Grand Hotel Santo Domingo<br>Salón Chiguilpe</p>
+                                        <a href="https://maps.app.goo.gl/y8e59NS6bJpHJMCg8" target="_blank" class="btn-como-llegar">¿Como llegar?</a>
+                                    </div>
+                                    
+                                    <div class="info-box">
+                                        <h6>Código de Vestimenta</h6>
+                                        <p>Traje Formal</p>
+                                    </div>
+                                    
+                                    <div class="info-box">
+                                        <h6>R.S.V.P</h6>
+                                        <p>0983549219</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="invitation-footer">
+            <div class="container">
+                <div class="text-center">
+                    <p>Con cariño,<br>La Familia</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- Countdown Timer JavaScript -->
+    <script>
+        // Set the date we're counting down to
+        var countDownDate = new Date("Oct 25, 2025 17:00:00").getTime();
+        
+        // Update the count down every 1 second
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var distance = countDownDate - now;
+            
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById("dias").querySelector(".number").innerHTML = days;
+            document.getElementById("horas").querySelector(".number").innerHTML = hours;
+            document.getElementById("minutos").querySelector(".number").innerHTML = minutes;
+            document.getElementById("segundos").querySelector(".number").innerHTML = seconds;
+            
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("reloj").innerHTML = "¡Es hoy!";
+            }
+        }, 1000);
+        
+        // Calendar Menu Toggle Function
+        function toggleCalendarMenu() {
+            const menu = document.getElementById('calendarMenu');
+            menu.classList.toggle('show');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.calendar-dropdown');
+            if (!dropdown.contains(event.target)) {
+                const menu = document.getElementById('calendarMenu');
+                menu.classList.remove('show');
+            }
+        });
+        
+        // Music Player with Activation Overlay
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggle = document.getElementById('musicToggle');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            const musicActivation = document.getElementById('musicActivation');
+            
+            // Set volume to a comfortable level
+            backgroundMusic.volume = 0.3;
+            
+            // Show overlay by default, try auto-start
+            // Keep overlay visible initially
+            
+            // Try to auto-start music immediately (works on desktop)
+            backgroundMusic.play().then(() => {
+                musicToggle.classList.add('playing');
+                musicToggle.classList.remove('paused');
+                musicActivation.classList.add('hidden'); // Hide overlay if music starts
+                console.log('Music auto-started successfully!');
+            }).catch(error => {
+                console.log('Auto-start blocked, showing overlay');
+                musicToggle.classList.add('paused');
+                musicToggle.classList.remove('playing');
+                // Overlay stays visible for user interaction
+            });
+            
+            // Handle overlay click/touch to start music
+            const activateMusic = () => {
+                backgroundMusic.play().then(() => {
+                    musicToggle.classList.add('playing');
+                    musicToggle.classList.remove('paused');
+                    musicActivation.classList.add('hidden'); // Hide overlay
+                    console.log('Music activated by user!');
+                }).catch(error => {
+                    console.log('Music activation failed:', error);
+                });
+            };
+            
+            // Listen for clicks anywhere on the overlay
+            musicActivation.addEventListener('click', activateMusic);
+            musicActivation.addEventListener('touchstart', activateMusic);
+            
+            // Stop music when user leaves the page or switches tabs
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    // Page is hidden (user switched tabs or minimized)
+                    if (!backgroundMusic.paused) {
+                        backgroundMusic.pause();
+                        musicToggle.classList.add('paused');
+                        musicToggle.classList.remove('playing');
+                    }
+                }
+            });
+            
+            // Stop music when user is about to leave the page
+            window.addEventListener('beforeunload', function() {
+                backgroundMusic.pause();
+                backgroundMusic.currentTime = 0; // Reset to beginning
+            });
+            
+            // Pause music when page loses focus
+            window.addEventListener('blur', function() {
+                if (!backgroundMusic.paused) {
+                    backgroundMusic.pause();
+                    musicToggle.classList.add('paused');
+                    musicToggle.classList.remove('playing');
+                }
+            });
+            
+            // Toggle music on button click
+            musicToggle.addEventListener('click', function(event) {
+                if (!backgroundMusic.paused) {
+                    backgroundMusic.pause();
+                    musicToggle.classList.add('paused');
+                    musicToggle.classList.remove('playing');
+                } else {
+                    backgroundMusic.play().then(() => {
+                        musicToggle.classList.add('playing');
+                        musicToggle.classList.remove('paused');
+                    }).catch(error => {
+                        console.log('Audio play failed:', error);
+                        musicToggle.classList.add('paused');
+                        musicToggle.classList.remove('playing');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

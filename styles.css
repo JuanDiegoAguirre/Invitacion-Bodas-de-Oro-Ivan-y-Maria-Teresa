@@ -1,0 +1,1257 @@
+/* Garden Theme Golden Anniversary Invitation */
+
+/* Reset and Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f8f5f0, #faf7f2);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Container - Normal display */
+.inv-container {
+    width: 100%;
+    background: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.music-activation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9); /* Almost completely transparent */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.music-activation-overlay.hidden {
+    display: none;
+}
+
+.music-activation-content {
+    position: absolute;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    background: transparent; /* NO BACKGROUND BOX */
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    top: 40%;
+}
+
+.music-activation-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+.music-activation-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    opacity: 0.6;
+}
+
+.music-activation-hint {
+    font-size: 0.8rem;
+    opacity: 0.4;
+}
+
+/* Corner Flower Decorations */
+.corner-flowers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.corner-flower {
+    position: absolute;
+    width: 400vh; /* BIGGER - was 15vw */
+    height: auto;
+    opacity: 0.8;
+    max-width: 350px; /* BIGGER - was 200px */
+    min-width: 200px; /* BIGGER - was 80px */
+}
+
+.corner-flower-left {
+    top: -100px; /* Negative to make it overflow top */
+    left: -150px; /* Negative to make it overflow left */
+    transform: rotate(45deg);
+    /* To rotate: add transform: rotate(45deg); */
+}
+
+.corner-flower-right {
+    top: 30vh; /* MOVED to height of "50 Años de Amor" */
+    right: -50px; /* Negative to make it overflow right */
+    transform: scaleX(-1) rotate(280deg); /* Mirror the right flower */
+    /* To rotate: change to transform: scaleX(-1) rotate(45deg); */
+}
+
+/* Music Player - Fixed Top Right */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: block; /* Always visible */
+}
+
+.music-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.25),
+        inset 0 2px 8px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        inset 0 2px 8px rgba(255, 255, 255, 0.4);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+/* Music icons */
+.music-icon {
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.music-btn.playing .music-icon.playing {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.music-btn.playing .music-icon.paused {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.music-btn.paused .music-icon.playing {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.music-btn.paused .music-icon.paused {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Pulse animation when playing */
+.music-btn.playing {
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 
+            0 8px 20px rgba(0, 0, 0, 0.25),
+            inset 0 2px 8px rgba(255, 255, 255, 0.3),
+            0 0 0 0 rgba(212, 175, 55, 0.7);
+    }
+    50% {
+        box-shadow: 
+            0 8px 20px rgba(0, 0, 0, 0.25),
+            inset 0 2px 8px rgba(255, 255, 255, 0.3),
+            0 0 0 10px rgba(212, 175, 55, 0);
+    }
+}
+
+/* Container */
+.inv-container {
+    width: 100%;
+    background: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Utility Classes */
+.d-flex { display: flex; }
+.d-md-flex { display: flex; }
+.justify-content-center { justify-content: center; }
+.align-items-center { align-items: center; }
+.text-center { text-align: center; }
+.container { max-width: 1500px; margin: 0 auto; padding: 0 5vw; }
+/*.row { display: flex; flex-wrap: wrap; }*/
+
+/* Golden Botanical Decorations */
+.botanical-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Circular Background */
+.circular-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(244, 228, 188, 0.15), rgba(212, 175, 55, 0.1));
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    opacity: 0.6;
+    z-index: -1;
+}
+
+/* Branch Decorations */
+.branch-decoration {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Creating olive branch/leaf patterns with CSS */
+.branch-decoration::before,
+.branch-decoration::after {
+    content: '';
+    position: absolute;
+}
+
+/* Top Left Branch */
+.branch-top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.branch-top-left::before {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #d4af37, #b8860b);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    box-shadow: 
+        10px 10px 0 0 rgba(212, 175, 55, 0.4),
+        20px 20px 0 0 rgba(184, 134, 11, 0.3),
+        30px 30px 0 0 rgba(212, 175, 55, 0.2);
+}
+
+.branch-top-left::after {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #f4e4bc, #d4af37);
+    border-radius: 2px;
+    transform: rotate(-15deg) translate(20px, 20px);
+    box-shadow: 
+        8px 8px 0 0 rgba(244, 228, 188, 0.4),
+        16px 16px 0 0 rgba(212, 175, 55, 0.3);
+}
+
+/* Top Right Branch */
+.branch-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.branch-top-right::before {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(-45deg, #d4af37, #b8860b);
+    border-radius: 2px;
+    transform: rotate(-45deg);
+    box-shadow: 
+        -10px 10px 0 0 rgba(212, 175, 55, 0.4),
+        -20px 20px 0 0 rgba(184, 134, 11, 0.3),
+        -30px 30px 0 0 rgba(212, 175, 55, 0.2);
+}
+
+.branch-top-right::after {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, #f4e4bc, #d4af37);
+    border-radius: 2px;
+    transform: rotate(15deg) translate(-20px, 20px);
+    box-shadow: 
+        -8px 8px 0 0 rgba(244, 228, 188, 0.4),
+        -16px 16px 0 0 rgba(212, 175, 55, 0.3);
+}
+
+/* Bottom Left Branch */
+.branch-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.branch-bottom-left::before {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    border-radius: 2px;
+    transform: rotate(-45deg);
+    box-shadow: 
+        10px -10px 0 0 rgba(212, 175, 55, 0.4),
+        20px -20px 0 0 rgba(184, 134, 11, 0.3),
+        30px -30px 0 0 rgba(212, 175, 55, 0.2);
+}
+
+.branch-bottom-left::after {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, #f4e4bc, #d4af37);
+    border-radius: 2px;
+    transform: rotate(15deg) translate(20px, -20px);
+    box-shadow: 
+        8px -8px 0 0 rgba(244, 228, 188, 0.4),
+        16px -16px 0 0 rgba(212, 175, 55, 0.3);
+}
+
+/* Bottom Right Branch */
+.branch-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+.branch-bottom-right::before {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #d4af37, #b8860b);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    box-shadow: 
+        -10px -10px 0 0 rgba(212, 175, 55, 0.4),
+        -20px -20px 0 0 rgba(184, 134, 11, 0.3),
+        -30px -30px 0 0 rgba(212, 175, 55, 0.2);
+}
+
+.branch-bottom-right::after {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #f4e4bc, #d4af37);
+    border-radius: 2px;
+    transform: rotate(-15deg) translate(-20px, -20px);
+    box-shadow: 
+        -8px -8px 0 0 rgba(244, 228, 188, 0.4),
+        -16px -16px 0 0 rgba(212, 175, 55, 0.3);
+}
+
+/* Portada Section */
+.portada {
+    position: relative;
+    min-height: 100vh;  /* Reduced so the next section starts higher */
+    background: white;
+}
+
+.portada-container {
+    width: 100%;
+    position: relative;
+    background: #0000;
+    padding: 2vh 0;  /* Less vertical padding */
+    min-height: 100vh;  /* Match portada height so countdown moves up */
+}
+
+/* Corner Decorations */
+.adorno-esquina {
+    position: absolute;
+    width: 30vw;
+    height: auto;
+    opacity: 0.9;
+    filter: brightness(0.8) contrast(1.1);
+}
+
+.adorno-esquina-0 { top: -5vh; left: -5vh; }
+.adorno-esquina-1 { top: -5vh; right: -5vw; transform: scaleX(-1); }
+.adorno-esquina-2 { bottom: -5vh; left: -5vw; transform: scaleY(-1); }
+.adorno-esquina-3 { bottom: -5vh; right: -5vw; transform: scale(-1, -1); }
+
+
+/* Content Portada */
+
+.content-portada {
+    width: 100%;
+    height: 100%;  /* Take full height of container */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;  /* Changed from flex-start to center for better vertical centering */
+    padding-top:2vh;   /* Reduced from 25vh to 8vh for better space distribution */
+    padding-bottom: 8vh;  /* Increased from 5vh to 8vh for balance */
+}
+
+
+/* Phrase / Quote Block */
+.box-frase-portada {
+    position: relative;
+    margin-top: 3vh;       /* space above phrase */
+    margin-bottom: -3vh;    /* space before names/date */
+    text-align: center;
+}
+
+/* Box Frase Portada (quote/phrase) */
+.box-frase-portada {
+    margin-top: -15vh;      /* Less negative - fixed for desktop */
+    margin-bottom: 1vh;   /* Normal positive spacing */
+    text-align: center;
+}
+
+.adorno-frase-portada {
+    font-size: 8vw;        /* scales with viewport width */
+    color: #bf9b5f;
+    margin-bottom: 2vh;
+}
+
+.box-frase-portada p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5vmin;        /* bigger than buttons */
+    color: #666;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1vh;
+    padding-top: -20vw;
+    max-width: 30ch;        /* for making the text thinner */
+    margin: 0 auto;
+}
+
+.anniversary-subtitle {
+    font-family: 'Bonheur Royale', cursive;
+    font-size:  6vh !important;        /* much bigger */
+    color: #8b7355;
+    font-weight: 600;
+    letter-spacing: 0.2vmin;
+    padding-top: 5vw;
+    margin-bottom: 15vh; /* Normal spacing - fixed */
+}
+
+.box-nombres-fecha-portada {
+    margin-bottom: 16vh; /* More space between names and quote */
+    text-align: center;
+}
+
+.nombres h2 {
+    font-family: 'Bonheur Royale', cursive;
+     font-size: clamp(4rem, 8vw, 6rem);
+    /*font-size: 8rem;*/ /* Smaller responsive size like ampersand */
+    font-weight: normal;
+    color: /*#bf9b5f*/ #C59925;
+    margin: 1vh 0;
+    line-height: 1;
+    background: none;
+}
+
+
+/* Couple Names*/
+.couple-names { 
+    bottom: 3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vh;
+    padding-top: 1rem;
+}
+
+.heart-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 55%; /* Centered between names */
+    transform: translate(-50%, -50%);
+    z-index: 1; /* Above background but below text */
+    pointer-events: none;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Couple Heart styling - WORKING golden filter */
+.couple-heart {
+    width: 6vw !important;
+    height: auto !important;
+    display: block !important;
+    animation: heartbeat 1.5s ease-in-out infinite !important;
+    /* Use the EXACT filter that works on the countdown heart */
+    filter: invert(44%) sepia(93%) saturate(500%) hue-rotate(10deg) brightness(95%) contrast(95%) !important;
+    opacity: 0.4 !important;
+    max-width: 80px !important;
+    min-width: 30px !important;
+}
+}
+
+/* Using the existing heartbeat animation - no need for duplicate */
+/* @keyframes heartbeat already exists at line 726-729 */
+
+/* Flower decoration positioned absolutely */
+.nombres {
+    position: relative;
+}
+
+/* flower-below-subtitle removed */
+
+/* Gentle floating animation for flower */
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+/* Names styling */
+.couple-names .name {
+    position: relative;
+    z-index: 1; /* Above the ampersand */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .box-frase-portada { margin-top: 3vh; margin-bottom: 2vh; }
+    .adorno-frase-portada { font-size: 10vw; margin-bottom: 1.5vh; }
+    .box-frase-portada p { font-size: 4vw; }
+    .anniversary-subtitle { font-size: 4vw; }
+    .fecha { font-size: 4vw; }
+    .fecha-dots { font-size: 4vw; }
+    /* .nombres h2 { font-size: 18vw; } - REMOVED to let names scale like ampersand */
+    .ampersand-nombres { font-size: 10vw; }
+    
+    /* vmin units scale naturally, minimal overrides needed */
+    
+    .flower-left-decoration { width: 20vw; left: -28vw; }
+    .cuenta-regresiva .container { width: 80vmin; height: 80vmin; }
+    .flower-left-decoration { width: 16vw; left: -22vw; }
+    .cuenta-regresiva .container { width: 70vmin; height: 70vmin; }
+}
+
+@media (max-width: 480px) {
+    .box-frase-portada { margin-top: 2vh; margin-bottom: 1.5vh; }
+    .adorno-frase-portada { font-size: 12vw; margin-bottom: 1vh; }
+    .box-frase-portada p { font-size: 5vw; }
+    .anniversary-subtitle { font-size: 5vw; }
+    .fecha { font-size: 5vw; }
+    .fecha-dots { font-size: 5vw; }
+    /* .nombres h2 { font-size: 20vw; } - REMOVED to let names scale like ampersand */
+    
+    /* Mobile spacing fix for names */
+    .box-nombres-fecha-portada {
+        margin-bottom: 1vh !important; /* Less space on mobile */
+    }
+    
+    /* vmin units scale naturally, minimal overrides needed */
+    
+    .couple-names .ampersand { 
+        font-size: 20vw;
+        animation: ampersandHeartbeatMobile 2s ease-in-out infinite;
+    }
+    
+    @keyframes ampersandHeartbeatMobile {
+        0%, 100% { 
+            transform: translate(-50%, -50%) scaleY(1.3) scale(1);
+        }
+        50% { 
+            transform: translate(-50%, -50%) scaleY(1.3) scale(1.06);
+        }
+    }
+    
+    /* Force proper ampersand font loading on mobile */
+    .couple-names .ampersand {
+        -webkit-font-feature-settings: "liga" 1;
+        font-feature-settings: "liga" 1;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Duplicate Box Frase Portada styles removed - using responsive versions above */
+
+/* Shadows */
+.sombra-horizontal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
+}
+
+.sombra-bottom { bottom: 0; }
+.sombra-top { top: 0; }
+
+.sombra-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    background: linear-gradient(to right, rgba(0,0,0,0.1), transparent);
+}
+
+.sombra-left { left: 0; }
+
+/* Cuenta Regresiva - Circular Design with Golden Wave Background */
+/* SIMPLE FIX - Move countdown higher */
+.cuenta-regresiva { margin-top: -15vh !important; }
+
+/* Flower Ring Overlay */
+.flower-ring-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3; /* Above countdown container */
+    pointer-events: none;
+}
+.flower-ring {
+    width: 52vh; /* Slightly bigger than countdown circle */
+    height: auto;
+    opacity: 0.9;
+    max-width: 500px;
+    min-width: 300px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+.cuenta-regresiva {
+    position: relative;
+    padding: 1vh 0 !important; /* Reduced bottom space */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cuenta-regresiva::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('golden wave.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.9;
+    z-index: 0;
+}
+
+/* Circular Countdown Container */
+.cuenta-regresiva .container {
+    background: linear-gradient(135deg, #f8f5f0, #faf7f2);
+    border-radius: 50%;
+    width: 60vmin;
+    height: 60vmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.25),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+    z-index: 2;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+/*}
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);*/
+}
+
+
+.box-cta-regresiva {
+    color: #bf9b5f;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.falta {
+    font-family: 'PT Serif', serif;
+    font-size: 5vmin;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2.5vmin;
+    letter-spacing: 0.3vmin;
+}
+
+.reloj {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3vmin;
+    margin-bottom: 2vmin;
+}
+
+.reloj-col {
+    text-align: center;
+    position: relative;
+}
+
+.reloj-col .number {
+    font-family: 'PT Serif', serif;
+    font-size: 7.5vmin;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+}
+
+.reloj-col .time {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2vmin;
+    text-transform: uppercase;
+    letter-spacing: 0.15vmin;
+    margin-top: 0.7vmin;
+    display: block;
+    opacity: 0.9;
+}
+
+.circles-line-y {
+    width: 0.15vmin;
+    height: 5vmin;
+    background: #bf9b5f;
+    position: absolute;
+    right: -2vmin;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+}
+
+.no-border .circles-line-y {
+    display: none;
+}
+
+.corazon-falta img {
+    display: flex;
+    width: 13vmin;
+    height: auto;
+    text-align: center;
+    justify-content: center;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: invert(44%) sepia(93%) saturate(500%) hue-rotate(10deg) brightness(95%) contrast(95%); /* makes the white-heart change its color to golden */
+    padding-top: 3vh;
+}
+   
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Ceremonia Fiesta */
+.ceremonia-fiesta {
+    padding: 20px 0;
+    background: white;
+    position: relative;
+    text-align: center !important;
+}
+/*
+.col-ceremonia {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.box-bordes-adorno {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box-color-col {
+    background: #F9F7F1;
+    padding: 60px 20px;
+    border-radius: 15px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.25),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(212, 175, 55, 0.2);
+    text-align: center;
+    position: relative;
+    max-width: 130vw;
+    min-width: 50vw;
+    margin: 0 auto;
+}
+*/
+.anim-anillos {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.box-color-col h3 {
+    font-family: 'Bonheur Royale', cursive;
+    font-size: 7vh;        /* bigger main title */
+    color: #bf9b5f;
+    margin-bottom: 20px;
+    font-weight: 200;
+}
+
+.adorno-titulo {
+    font-size: clamp(4rem, 6vw, 4rem);        /* responsive ornament */
+    color: #8b7355;
+    margin-bottom: 40px;
+}
+
+.info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center; /* Center all content */
+    text-align: center; /* Center text */
+}
+
+.info-box {
+    text-align: center;
+    margin: 0 auto 2vmin auto; /* Center horizontally */
+    max-width: 400px; /* Limit width for better centering */
+    width: auto;
+    padding: 0 10px;
+}
+.info-box h6 {
+    font-family: 'Bonheur Royale', serif;
+    font-size: 5vh;        /* much bigger headings */
+    color: #bf9b5f;
+    margin-bottom: 10px;
+    font-weight: 700;
+    /*text-transform: uppercase;*/
+    letter-spacing: 0.15vmin;
+}
+
+.info-box p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5vh;        /* bigger paragraphs */
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* Remove link styling from phone numbers */
+.info-box a[href^="tel:"] {
+    color: #666 !important;
+    text-decoration: none !important;
+    cursor: default !important;
+}
+
+/* Remove all link styling from info boxes */
+.info-box a:not(.btn-como-llegar):not(.btn-añadir-a-calendario) {
+    color: #666 !important;
+    text-decoration: none !important;
+    cursor: text !important;
+}
+
+/* Calendar Dropdown */
+.calendar-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.btn-añadir-a-calendario,
+.btn-como-llegar {
+    display: inline-block;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: white;
+    text-decoration: none;
+    padding: 1.2vmin 2.4vmin;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2vh;        /* responsive like countdown */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-añadir-a-calendario:hover,
+.btn-como-llegar:hover {
+    background: linear-gradient(135deg, #b8860b, #8b7355);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-añadir-a-calendario:active,
+.btn-como-llegar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+}
+
+/* Calendar Dropdown Menu */
+.calendar-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 2px solid #f4e4bc;
+    min-width: 200px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px);
+    transition: all 0.3s ease;
+    margin-top: 5px;
+}
+
+.calendar-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.calendar-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+    border-radius: 8px;
+    margin: 4px;
+}
+
+.calendar-option:hover {
+    background: linear-gradient(135deg, #f4e4bc, #faf8f3);
+    color: #8b7355;
+    text-decoration: none;
+}
+
+.calendar-option:first-child {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.calendar-option:last-child {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.calendar-icon {
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+/* Duplicate button styles removed - using vmin versions above that scale properly */
+
+/* Footer */
+.invitation-footer {
+    padding: 10px 0;
+}
+
+.invitation-footer p {
+    font-family: 'Bonheur Royale', cursive;
+    font-size: clamp(6vh, 2vw, 1.2rem);        /* responsive footer text */
+    margin-bottom: 5px;
+    color: #bf9b5f;
+}
+
+/*.footer-subtitle {
+    font-size: clamp(0.9rem, 1.8vw, 1.1rem);        /* responsive footer subtitle */
+    opacity: 0.8;
+    font-style: italic;
+}*/
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .portada-container {
+        min-height: 100vh;  /* Full height on mobile */
+        padding: 40px 0;  /* Remove horizontal padding on mobile */
+    }
+    
+    .content-portada {
+        padding-top: 4vh;   /* Reduced top padding on mobile */
+        padding-bottom: 4vh; /* Reduced bottom padding on mobile */
+    }
+    
+    /*.nombres h2 {
+        font-size: 3.2rem;
+    }*/
+    
+    .ampersand-nombres {
+        font-size: 2.2rem;
+    }
+    
+    .dots-left, .dots-right {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .fecha-dots {
+        font-size: 1.5rem;
+        letter-spacing: -0.8px;
+    }
+    
+    .adorno-esquina {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .reloj {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .reloj-col .number {
+        font-size: 2.2rem;
+    }
+    
+    .circles-line-y {
+        display: none;
+    }
+    
+    .box-color-col {
+        padding: 40px 25px;
+    }
+    
+    .info-col {
+        gap: 25px;
+    }
+    
+    .btn-añadir-a-calendario,
+    .btn-como-llegar {
+        font-size: 1.3rem;
+        padding: 8px 16px;
+    }
+    
+    .calendar-menu {
+        min-width: 180px;
+    }
+    
+    .calendar-option {
+        padding: 10px 14px;
+        font-size: 2rem;
+    }
+    
+    /* Adjust botanical decorations for tablet */
+    .branch-decoration {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .circular-background {
+        width: 75%;
+        height: 75%;
+    }
+    
+    .flower-left-decoration {
+        width: 16vw;
+        left: -22vw;
+    }
+    
+    .cuenta-regresiva .container {
+        width: 70vmin;
+        height: 70vmin;
+    }
+    
+    /* Music button responsive - tablet */
+    .music-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    /*.nombres h2 {
+        font-size: 2.6rem;
+    }*/
+    
+    .falta {
+        font-size: 1.4rem;
+    }
+    
+    .reloj-col .number {
+        font-size: 1.8rem;
+    }
+    
+    /*.box-color-col h3 {
+        font-size: 1.8rem;
+    }*/
+    
+    .box-color-col {
+        width: 95vw;       /* almost full width of the screen */
+        max-width: 95vw;   /* ensures it doesn’t overflow */
+        min-width: 90vw;   /* optional: keeps it from getting too narrow */
+        padding: 40px 20px; /* adjust padding if needed */
+    }
+
+    .adorno-esquina {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .btn-añadir-a-calendario,
+    .btn-como-llegar {
+        font-size: 1rem;
+        padding: 6px 14px;
+    }
+    
+    .calendar-menu {
+        min-width: 160px;
+        left: 0;
+        transform: none;
+    }
+    
+    .calendar-menu.show {
+        transform: none;
+    }
+    
+    .calendar-option {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    /* Adjust botanical decorations for mobile */
+    .branch-decoration {
+        width: 100px;
+        height: 100px;
+        opacity: 0.4;
+    }
+    
+    .circular-background {
+        width: 70%;
+        height: 70%;
+        opacity: 0.4;
+    }
+    
+    /* Simplify branch decorations on mobile */
+    .branch-decoration::before {
+        width: 60px !important;
+        height: 3px !important;
+    }
+    
+    .branch-decoration::after {
+        width: 45px !important;
+        height: 2px !important;
+    }
+    
+    .flower-left-decoration {
+        width: 20vw;
+        left: -28vw;
+    }
+    
+    .cuenta-regresiva .container {
+        width: 80vmin;
+        height: 80vmin;
+    }
+    
+    /* Music button responsive - mobile */
+    .music-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .music-player {
+        top: 15px;
+        right: 15px;
+    }
+    
+    /* Welcome screen responsive - mobile */
+    .welcome-names {
+        font-size: 2.5rem;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+    
+    .welcome-description {
+        font-size: 1rem;
+    }
+    
+    .welcome-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .btn-welcome {
+        font-size: 0.8rem;
+        padding: 12px 25px;
+        min-width: 200px;
+    }
+    
+    /* Couple heart responsive - mobile - perfect size */
+    .couple-heart {
+        width: 10vw !important; /* Keep mobile size perfect */
+        max-width: 60px !important;
+        min-width: 40px !important;
+    }
+    
+    /* Corner flowers responsive - mobile - BIGGER */
+    .corner-flower {
+        width: 50vw !important; /* BIGGER on mobile */
+        max-width: 200px !important;
+        min-width: 100px !important;
+    }
+    
+    .corner-flower-left {
+        top: -30px !important; /* Overflow top on mobile */
+        left: -30px !important; /* Overflow left on mobile */
+    }
+    
+    .corner-flower-right {
+        top: -6vh !important; /* At height of "50 Años de Amor" on mobile */
+        right: 110px !important; /* Overflow right on mobile */
+    }
+} 
